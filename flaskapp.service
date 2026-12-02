@@ -1,0 +1,13 @@
+[Unit]
+Description=Flask DR Demo App
+After=network.target
+RequiresMountsFor=/data
+
+[Service]
+User=ec2-user
+WorkingDirectory=/data/app
+ExecStart=/data/app/venv/bin/python /data/app/app.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
