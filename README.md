@@ -66,7 +66,22 @@ RTO = T1 - T0. RPO = T0 - recovery point creation time.
 
 ## Results
 
-To be filled with measured values after the test.
+Test date: 2 December 2026 (all times IST)
+
+| Measure | Value |
+|---|---|
+| Recovery point creation time (AWS Backup) | 10:30:00 (backup run started 10:42:55) |
+| Failure time T0 (instance terminated, CloudTrail) | 11:42:38 |
+| First successful request in Singapore T1 | 14:29:07 |
+| Total elapsed RTO (T1 - T0) | 2 h 46 min 29 s |
+| Technical recovery time (launch 14:24 to first request) | about 5-6 minutes |
+| Observed RPO (T0 - backup run) | about 59 min 43 s (1 h 12 min 38 s from the creation timestamp 10:30:00) |
+| Records before failure / after restore | 3 / 3 |
+
+Findings:
+- The AWS Backup one-click restore of the cross-region copy failed with "Cannot create unencrypted device /dev/xvda from encrypted snapshot", because the copy is encrypted with the destination vault key.
+- CloudShell was unavailable (new account verification in progress), so the instance was recovered through the EC2 console from the copied recovery point.
+- Total elapsed RTO includes troubleshooting time; the technical recovery time is the launch-to-working-application duration.
 
 ## Limitations
 
